@@ -1,4 +1,4 @@
-index<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -637,27 +637,100 @@ index<!DOCTYPE html>
         <h3>租车方案：2辆车</h3>
       </div>
       <div class="transport-body">
-        <div class="flight-option">
-          <div class="flight-route">🚙 车辆1：7座SUV</div>
-          <div class="flight-detail">推荐：Toyota Fortuner / Honda CR-V 7座</div>
-          <div class="flight-detail">适合：2老人 + 2中年 + 司机</div>
-          <div class="flight-detail">特点：空间大，老人上下车方便，行李多也不愁</div>
-          <div class="price-tag">约 ¥300-450/天（含司机）</div>
+
+        <!-- 方案选择 -->
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="wtab active" style="flex:1;font-size:12px;" onclick="switchDrive('driver')">🧑‍✈️ 含司机包车</button>
+          <button class="wtab" style="flex:1;font-size:12px;" onclick="switchDrive('self')">🚗 自驾方案</button>
         </div>
-        <div class="flight-option">
-          <div class="flight-route">🚗 车辆2：5座普通轿车</div>
-          <div class="flight-detail">推荐：Toyota Camry / Honda City</div>
-          <div class="flight-detail">适合：2中年 + 2青年</div>
-          <div class="flight-detail">特点：机动灵活，年轻人自由度更高</div>
-          <div class="price-tag">约 ¥200-300/天（含司机）</div>
+
+        <!-- 含司机 -->
+        <div id="drive-driver">
+          <div class="flight-option">
+            <div class="flight-route">🚙 车辆1：7座SUV</div>
+            <div class="flight-detail">推荐：Toyota Fortuner / Honda CR-V 7座</div>
+            <div class="flight-detail">适合：2老人 + 2中年 + 司机</div>
+            <div class="flight-detail">特点：空间大，老人上下车方便，行李多也不愁</div>
+            <div class="price-tag">约 ¥300-450/天（含司机）</div>
+          </div>
+          <div class="flight-option">
+            <div class="flight-route">🚗 车辆2：5座普通轿车</div>
+            <div class="flight-detail">推荐：Toyota Camry / Honda City</div>
+            <div class="flight-detail">适合：2中年 + 2青年</div>
+            <div class="flight-detail">特点：机动灵活，年轻人自由度更高</div>
+            <div class="price-tag">约 ¥200-300/天（含司机）</div>
+          </div>
+          <div class="alert-box">
+            <strong>📋 含司机包车须知：</strong><br>
+            • 推荐通过「泰好玩」「马蜂窝」「携程」预订中文司机<br>
+            • 无需国际驾照，省心省力，老人最推荐此方案<br>
+            • 提前确认司机会说中文或英文<br>
+            • 6天两辆合计约：<strong>¥3000-4500</strong>
+          </div>
         </div>
-        <div class="alert-box">
-          <strong>📋 租车注意事项：</strong><br>
-          • 建议找会说中文的司机，或通过「泰好玩」「马蜂窝」包车<br>
-          • 提前确认车辆有儿童安全带（如有小孩）<br>
-          • 包含司机 = 无需国际驾照，省心省力<br>
-          • 6天费用合计约：<strong>¥3000-4500</strong>（两辆合计）
+
+        <!-- 自驾方案 -->
+        <div id="drive-self" style="display:none;">
+          <div class="flight-option">
+            <div class="flight-route">🚙 车辆1：7座SUV 自驾</div>
+            <div class="flight-detail">推荐：Toyota Fortuner / Mitsubishi Pajero Sport</div>
+            <div class="flight-detail">适合：有驾照的中年/青年驾驶，老人乘坐</div>
+            <div class="price-tag">约 ¥200-350/天（不含司机）</div>
+          </div>
+          <div class="flight-option">
+            <div class="flight-route">🚗 车辆2：5座轿车 自驾</div>
+            <div class="flight-detail">推荐：Toyota Camry / Honda Civic</div>
+            <div class="flight-detail">年轻人驾驶，机动灵活</div>
+            <div class="price-tag">约 ¥150-250/天（不含司机）</div>
+          </div>
+
+          <!-- 国际驾照 -->
+          <div style="background:#F0EBF8;border-radius:12px;overflow:hidden;margin-top:4px;">
+            <div style="background:#5B3A8A;color:white;padding:10px 14px;font-size:14px;font-weight:700;">
+              📄 国际驾照申请指南
+            </div>
+            <div style="padding:12px 14px;">
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">办理地点</span>
+                <span class="info-val" style="color:#5B3A8A;">驾驶证归属地车管所（必须本人到场）</span>
+              </div>
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">所需材料</span>
+                <span class="info-val">身份证+复印件<br>驾驶证+复印件<br>护照+复印件<br>1寸白底照片×2</span>
+              </div>
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">费用</span>
+                <span class="info-val" style="color:#5B3A8A;">约 ¥100-200</span>
+              </div>
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">办理时长</span>
+                <span class="info-val">当天取证，无需等待</span>
+              </div>
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">有效期</span>
+                <span class="info-val">3年（泰国认可1年内）</span>
+              </div>
+              <div class="info-row" style="border-color:#E8DFF5;">
+                <span class="info-key">泰国使用</span>
+                <span class="info-val" style="color:#5B3A8A;">国际驾照 + 中国驾照原件缺一不可</span>
+              </div>
+              <div class="alert-box" style="margin-top:10px;background:#EDE7F6;border-color:#5B3A8A;color:#3D1A78;">
+                ⚠️ <strong>自驾注意事项：</strong><br>
+                • 泰国靠<strong>左行驶</strong>，方向盘在右侧，与国内相反，需适应<br>
+                • 高速公路限速120km/h，市区50-80km/h<br>
+                • 泰国司机普遍友好，但曼谷市区堵车严重，建议市区用Grab<br>
+                • 租车时务必购买<strong>全险</strong>，含碰撞险+第三者险<br>
+                • 加油站遍布，推荐PTT/Shell，可刷卡<br>
+                • 北碧府、芭提雅路况良好，适合自驾；曼谷市区停车麻烦，建议包车
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box" style="margin-top:10px;">
+            💰 <strong>自驾6天费用估算：</strong>两辆车租金约 <strong>¥2000-3600</strong> + 油费约¥600-800 + 停车约¥200-400，合计约 <strong>¥2800-4800</strong>（略低于含司机方案，但需承担驾驶压力）
+          </div>
         </div>
+
       </div>
     </div>
 
@@ -1779,6 +1852,13 @@ index<!DOCTYPE html>
     document.querySelectorAll('.city-panel').forEach(p => p.style.display = 'none');
     event.target.classList.add('active');
     document.getElementById('city-' + city).style.display = 'block';
+  }
+
+  function switchDrive(mode) {
+    document.querySelectorAll('#page-transport .wtab').forEach(t => t.classList.remove('active'));
+    document.getElementById('drive-driver').style.display = mode === 'driver' ? 'block' : 'none';
+    document.getElementById('drive-self').style.display = mode === 'self' ? 'block' : 'none';
+    event.target.classList.add('active');
   }
 
   function switchItinerary(plan) {
