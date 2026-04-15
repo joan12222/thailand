@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>泰国家庭游 · 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark: #9A7A2E;
+    --teal: #1A6B6B;
+    --teal-light: #2A9090;
+    --teal-pale: #E8F4F4;
+    --red: #C0392B;
+    --cream: #FAF6EE;
+    --dark: #1A1A1A;
+    --mid: #4A4A4A;
+    --light: #8A8A8A;
+    --white: #FFFFFF;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4 { font-family: 'Noto Serif SC', serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+    height: 56px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .nav-logo {
+    font-family: 'Noto Serif SC', serif;
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .nav-tabs {
+    display: flex; gap: 2px; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border: none; background: transparent;
+  }
+  .nav-tab.active, .nav-tab:hover { color: var(--gold); background: rgba(201,168,76,0.12); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 56px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #1A6B6B 0%, #0D3B3B 40%, #1A1A2E 100%);
+    overflow: hidden;
+  }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.55;
+    transition: transform 8s ease;
+  }
+  .hero-img img:hover { transform: scale(1.05); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,30,30,0.85) 0%, transparent 60%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 24px 20px;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    color: white; font-size: 26px; line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .hero-sub { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 4px; }
+
+  /* CARDS */
+  .section { padding: 20px 16px; }
+  .section-title {
+    font-size: 18px; font-weight: 700;
+    color: var(--teal);
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-img { width: 100%; height: 180px; object-fit: cover; }
+  .card-body { padding: 16px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .card-text { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 20px;
+  }
+  .summary-item {
+    background: white; border-radius: var(--radius-sm);
+    padding: 14px; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .summary-icon { font-size: 24px; margin-bottom: 4px; }
+  .summary-label { font-size: 11px; color: var(--light); }
+  .summary-value { font-size: 14px; font-weight: 700; color: var(--teal); }
+
+  /* WEATHER TABLE */
+  .weather-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .wtab {
+    flex: 1; padding: 8px; text-align: center;
+    border-radius: 8px; border: 2px solid #eee;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .wtab.active { border-color: var(--gold); background: #FFF8E8; color: var(--gold-dark); }
+  .weather-panel { display: none; }
+  .weather-panel.active { display: block; }
+  .weather-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+  }
+  .weather-row:last-child { border-bottom: none; }
+  .weather-badge {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-hot { background: #FEE2E2; color: #C0392B; }
+  .badge-warm { background: #D1FAE5; color: #065F46; }
+  .badge-ok { background: #FEF3C7; color: #92400E; }
+
+  /* TIPS */
+  .tip-list { list-style: none; }
+  .tip-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* TRANSPORT */
+  .transport-card {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .transport-header {
+    padding: 14px 16px;
+    background: var(--teal);
+    color: white;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .transport-header h3 { font-size: 15px; font-weight: 700; }
+  .transport-header .icon { font-size: 20px; }
+  .transport-body { padding: 14px 16px; }
+  .flight-option {
+    background: var(--teal-pale);
+    border-radius: 10px; padding: 12px;
+    margin-bottom: 10px;
+  }
+  .flight-route {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 700; color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .flight-detail { font-size: 12px; color: var(--mid); }
+  .price-tag {
+    display: inline-block;
+    background: var(--gold); color: white;
+    font-size: 12px; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px;
+    margin-top: 4px;
+  }
+
+  /* LOCAL TRANSPORT */
+  .local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .local-item {
+    background: white; border-radius: var(--radius-sm);
+    padding: 14px; box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .local-icon { font-size: 28px; margin-bottom: 6px; }
+  .local-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .local-desc { font-size: 11px; color: var(--light); }
+
+  /* ITINERARY */
+  .itinerary-selector {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 16px;
+  }
+  .itin-btn {
+    border: 2px solid #e8e8e8;
+    background: white; border-radius: 10px;
+    padding: 10px 8px; text-align: center;
+    cursor: pointer; transition: all 0.2s;
+    font-size: 12px; font-weight: 600; color: var(--mid);
+  }
+  .itin-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--teal);
+  }
+  .itin-btn .itin-icon { font-size: 20px; display: block; margin-bottom: 3px; }
+  .itinerary-content { display: none; }
+  .itinerary-content.active { display: block; }
+  .day-block {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .day-header {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    color: white; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .day-num {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 800; font-size: 13px;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .day-title { font-size: 15px; font-weight: 700; }
+  .day-body { padding: 14px 16px; }
+  .timeline { list-style: none; }
+  .tl-item {
+    display: flex; gap: 12px;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .tl-time {
+    color: var(--gold-dark); font-weight: 700;
+    min-width: 48px; padding-top: 1px;
+    font-size: 12px;
+  }
+  .tl-content { color: var(--mid); flex: 1; }
+  .tl-highlight { color: var(--dark); font-weight: 600; }
+  .cost-bar {
+    margin-top: 10px;
+    background: var(--teal-pale);
+    border-radius: 8px; padding: 10px 12px;
+    font-size: 12px; color: var(--teal);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* PLACES */
+  .place-card {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .place-img-wrap {
+    width: 100%; height: 200px; overflow: hidden;
+    position: relative;
+  }
+  .place-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .place-card:hover .place-img-wrap img { transform: scale(1.04); }
+  .place-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--gold);
+    color: var(--dark); font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .place-body { padding: 14px 16px; }
+  .place-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .place-meta {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .meta-tag {
+    background: #f0f7f7; color: var(--teal);
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .stars { color: var(--gold); font-size: 13px; }
+
+  /* FOOD */
+  .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .food-card {
+    background: white; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .food-img { width: 100%; height: 110px; object-fit: cover; }
+  .food-body { padding: 10px; }
+  .food-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .food-desc { font-size: 11px; color: var(--light); }
+
+  /* PRACTICAL */
+  .info-block {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
+  }
+  .info-block h3 {
+    font-size: 15px; font-weight: 700; color: var(--teal);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .info-row {
+    display: flex; justify-content: space-between;
+    padding: 7px 0; border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--light); }
+  .info-val { font-weight: 600; color: var(--dark); text-align: right; max-width: 60%; }
+  .alert-box {
+    background: #FFF3CD; border-left: 4px solid var(--gold);
+    border-radius: 8px; padding: 12px 14px;
+    font-size: 13px; color: #7A5800; margin-bottom: 10px;
+  }
+  .alert-box.red { background: #FEE2E2; border-color: var(--red); color: #7F1D1D; }
+
+  /* TABS bottom */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: white; border-top: 1px solid #eee;
+    display: flex; z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.07);
+  }
+  .bottom-tab {
+    flex: 1; padding: 10px 4px;
+    text-align: center; cursor: pointer;
+    border: none; background: transparent;
+    transition: all 0.2s;
+  }
+  .bottom-tab .b-icon { font-size: 22px; display: block; }
+  .bottom-tab .b-label { font-size: 10px; color: #aaa; font-weight: 500; }
+  .bottom-tab.active .b-label { color: var(--teal); }
+  .bottom-tab.active .b-icon { transform: scale(1.1); }
+
+  /* page bottom padding */
+  .page { padding-bottom: 70px; }
+
+  /* Divider */
+  .divider { height: 8px; background: #f0ece4; margin: 4px 0; }
+
+  /* ALT SPOTS */
+  .alt-spots {
+    margin-top: 10px;
+    background: #F0F9F0;
+    border-left: 3px solid #4CAF50;
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+  }
+  .alt-label {
+    font-size: 11px; font-weight: 700; color: #2E7D32;
+    margin-bottom: 4px; letter-spacing: 0.03em;
+  }
+  .alt-item {
+    font-size: 12px; color: #4A4A4A;
+    padding: 2px 0;
+    line-height: 1.5;
+  }
+
+  /* Budget overview */
+  .budget-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+  }
+  .budget-row:last-child { border-bottom: none; }
+  .progress-bar {
+    height: 6px; background: #e8e8e8; border-radius: 3px;
+    margin-top: 3px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 3px; background: var(--teal); }
+
+  /* 二维码/分享 */
+  .share-hint {
+    text-align: center; padding: 16px;
+    font-size: 12px; color: var(--light);
+  }
+
+  @media (min-width: 480px) {
+    .food-grid { grid-template-columns: repeat(3, 1fr); }
+    .summary-grid { grid-template-columns: repeat(4, 1fr); }
+    .local-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav>
+  <div class="nav-logo">🌴 泰国家庭游</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">首页</button>
+    <button class="nav-tab" onclick="showPage('transport')">交通</button>
+    <button class="nav-tab" onclick="showPage('destinations')">目的地</button>
+    <button class="nav-tab" onclick="showPage('itinerary')">行程</button>
+    <button class="nav-tab" onclick="showPage('practical')">实用</button>
+  </div>
+</nav>
+
+<!-- ===== PAGE: HOME ===== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80" alt="泰国">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">8人家庭出行</div>
+      <h1>曼谷 · 芭提雅<br>6天5夜深度游</h1>
+      <div class="hero-sub">2老 + 4中年 + 2青年 · 湖北&上海出发</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-icon">👨‍👩‍👧‍👦</div>
+        <div class="summary-value">8人</div>
+        <div class="summary-label">家庭成员</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">🗓️</div>
+        <div class="summary-value">6天5夜</div>
+        <div class="summary-label">行程时长</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">💰</div>
+        <div class="summary-value">5K-1W</div>
+        <div class="summary-label">人均预算</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">🏨</div>
+        <div class="summary-value">舒适型</div>
+        <div class="summary-label">住宿标准</div>
+      </div>
+    </div>
+
+    <div class="section-title">出行时间对比</div>
+
+    <div class="weather-tabs">
+      <div class="wtab active" onclick="switchWeather('aug')">2026年8月</div>
+      <div class="wtab" onclick="switchWeather('feb')">2027年2月</div>
+    </div>
+
+    <div class="weather-panel active card" id="weather-aug">
+      <div class="card-body">
+        <div style="font-size:13px;color:var(--mid);margin-bottom:12px;">
+          <strong style="color:#C0392B;">⚠️ 雨季高峰</strong>，但游客少、价格优惠，体验两极分化
+        </div>
+        <div class="weather-row">
+          <span>🌡️ 气温</span><span class="weather-badge badge-hot">34-38°C</span>
+        </div>
+        <div class="weather-row">
+          <span>🌧️ 降雨</span><span style="font-size:13px;color:var(--mid)">多阵雨，平均15-20天雨天</span>
+        </div>
+        <div class="weather-row">
+          <span>💧 湿度</span><span class="weather-badge badge-hot">80-90%</span>
+        </div>
+        <div class="weather-row">
+          <span>🌊 芭提雅海水</span><span style="font-size:13px;color:var(--mid)">略浑，浮潜欠佳</span>
+        </div>
+        <div class="weather-row">
+          <span>👴 老人舒适度</span><span class="weather-badge badge-ok">需注意防暑</span>
+        </div>
+        <div class="weather-row">
+          <span>💵 费用</span><span class="weather-badge badge-warm">低季，优惠多</span>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#FFF8E8;border-radius:8px;font-size:12px;color:#7A5800;">
+          💡 建议：安排室内活动为主，海滩下午为辅。老人注意防暑降温，备好藿香正气水。
+        </div>
+      </div>
+    </div>
+
+    <div class="weather-panel card" id="weather-feb">
+      <div class="card-body">
+        <div style="font-size:13px;color:#065F46;margin-bottom:12px;">
+          <strong>✅ 最佳旅游季</strong>，阳光充足、海水清澈，强烈推荐
+        </div>
+        <div class="weather-row">
+          <span>🌡️ 气温</span><span class="weather-badge badge-warm">26-32°C</span>
+        </div>
+        <div class="weather-row">
+          <span>☀️ 天气</span><span style="font-size:13px;color:var(--mid)">晴朗为主，偶有小雨</span>
+        </div>
+        <div class="weather-row">
+          <span>💧 湿度</span><span class="weather-badge badge-warm">60-70%</span>
+        </div>
+        <div class="weather-row">
+          <span>🌊 芭提雅海水</span><span style="font-size:13px;color:#065F46">清澈，浮潜极佳</span>
+        </div>
+        <div class="weather-row">
+          <span>👴 老人舒适度</span><span class="weather-badge badge-warm">非常舒适</span>
+        </div>
+        <div class="weather-row">
+          <span>💵 费用</span><span class="weather-badge badge-ok">旺季，提前订</span>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#D1FAE5;border-radius:8px;font-size:12px;color:#065F46;">
+          💡 建议：<strong>首选2027年2月</strong>！提前3个月预订酒店和机票，享受最佳旅游体验。春节后出发，价格回落。
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px;">行程亮点</div>
+    <div class="card">
+      <div class="card-body">
+        <ul class="tip-list">
+          <li class="tip-item"><span class="tip-icon">🏯</span><div><strong>大皇宫 · 玉佛寺</strong> — 曼谷必打卡，金碧辉煌，老少皆宜</div></li>
+          <li class="tip-item"><span class="tip-icon">🌊</span><div><strong>芭提雅海滩 · 珊瑚岛</strong> — 一晚海边Villa，日出日落皆美景</div></li>
+          <li class="tip-item"><span class="tip-icon">🛶</span><div><strong>水上市场</strong> — 坐船逛市集，体验泰式市井生活</div></li>
+          <li class="tip-item"><span class="tip-icon">🍜</span><div><strong>街头美食</strong> — 冬阴功、芒果糯米、泰式奶茶</div></li>
+          <li class="tip-item"><span class="tip-icon">🛍️</span><div><strong>夜市购物</strong> — ASIATIQUE夜市、丹嫩沙多</div></li>
+          <li class="tip-item"><span class="tip-icon">🏖️</span><div><strong>老人专属</strong> — 全程2辆车，节奏轻松，可随时休息</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: TRANSPORT ===== -->
+<div id="page-transport" class="page">
+  <div class="hero" style="height:200px;">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" alt="飞机">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">交通规划</div>
+      <h1 style="font-size:22px;">两地集合 · 全程无忧</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✈️ 湖北出发（5人）</div>
+    <div class="transport-card">
+      <div class="transport-header">
+        <span class="icon">🛫</span>
+        <h3>武汉天河机场 → 曼谷素万那普</h3>
+      </div>
+      <div class="transport-body">
+        <div class="flight-option">
+          <div class="flight-route">🏆 推荐：直飞</div>
+          <div class="flight-detail">中国南方航空 / 海南航空</div>
+          <div class="flight-detail">飞行时长约 <strong>4.5小时</strong>，全程无需转机</div>
+          <div class="flight-detail">老人友好，体力消耗少</div>
+          <div class="price-tag">约 ¥1800-2800/人</div>
+        </div>
+        <div class="flight-option" style="background:#f9f9f9;">
+          <div class="flight-route" style="color:#888;">备选：经广州/深圳中转</div>
+          <div class="flight-detail">总时长 6-8小时，但票价可能更低</div>
+          <div class="flight-detail" style="color:#C0392B;">⚠️ 不建议老人选中转，体力消耗大</div>
+          <div class="price-tag" style="background:#888;">约 ¥1200-1800/人</div>
+        </div>
+        <div class="alert-box" style="margin-top:10px;">
+          💡 <strong>湖北5人购票建议：</strong>选同一航班，方便在曼谷机场会合。提前2-3个月购票。
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">✈️ 上海出发（3人）</div>
+    <div class="transport-card">
+      <div class="transport-header">
+        <span class="icon">🛫</span>
+        <h3>上海浦东/虹桥 → 曼谷素万那普</h3>
+      </div>
+      <div class="transport-body">
+        <div class="flight-option">
+          <div class="flight-route">🏆 推荐：直飞</div>
+          <div class="flight-detail">中国东方航空 / 泰国国际航空 / 春秋航空</div>
+          <div class="flight-detail">飞行时长约 <strong>4.5-5小时</strong></div>
+          <div class="price-tag">约 ¥1600-2500/人</div>
+        </div>
+        <div class="flight-option" style="background:#f9f9f9;">
+          <div class="flight-route" style="color:var(--teal);">💰 性价比：春秋航空低价航班</div>
+          <div class="flight-detail">上海→曼谷，偶有特价¥500-800</div>
+          <div class="flight-detail">需提前关注，座位偏紧</div>
+        </div>
+        <div class="alert-box">
+          💡 <strong>约好会合时间：</strong>建议两组航班同天抵达曼谷，误差不超过3小时，方便在机场汇合后一同前往酒店。
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title" style="margin-top:12px;">🚗 泰国本地交通</div>
+
+    <div class="transport-card">
+      <div class="transport-header" style="background: var(--gold-dark);">
+        <span class="icon">🚙</span>
+        <h3>租车方案：2辆车</h3>
+      </div>
+      <div class="transport-body">
+        <div class="flight-option">
+          <div class="flight-route">🚙 车辆1：7座SUV</div>
+          <div class="flight-detail">推荐：Toyota Fortuner / Honda CR-V 7座</div>
+          <div class="flight-detail">适合：2老人 + 2中年 + 司机</div>
+          <div class="flight-detail">特点：空间大，老人上下车方便，行李多也不愁</div>
+          <div class="price-tag">约 ¥300-450/天（含司机）</div>
+        </div>
+        <div class="flight-option">
+          <div class="flight-route">🚗 车辆2：5座普通轿车</div>
+          <div class="flight-detail">推荐：Toyota Camry / Honda City</div>
+          <div class="flight-detail">适合：2中年 + 2青年</div>
+          <div class="flight-detail">特点：机动灵活，年轻人自由度更高</div>
+          <div class="price-tag">约 ¥200-300/天（含司机）</div>
+        </div>
+        <div class="alert-box">
+          <strong>📋 租车注意事项：</strong><br>
+          • 建议找会说中文的司机，或通过「泰好玩」「马蜂窝」包车<br>
+          • 提前确认车辆有儿童安全带（如有小孩）<br>
+          • 包含司机 = 无需国际驾照，省心省力<br>
+          • 6天费用合计约：<strong>¥3000-4500</strong>（两辆合计）
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">🏙️ 城市内部交通</div>
+    <div class="local-grid">
+      <div class="local-item">
+        <div class="local-icon">🛺</div>
+        <div class="local-name">嘟嘟车</div>
+        <div class="local-desc">短途代步<br>¥15-30/次</div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🚕</div>
+        <div class="local-name">Grab打车</div>
+        <div class="local-desc">最方便<br>¥20-50/次</div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🚤</div>
+        <div class="local-name">快船</div>
+        <div class="local-desc">曼谷河道<br>¥5-15/次</div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🚇</div>
+        <div class="local-name">BTS轻轨</div>
+        <div class="local-desc">曼谷市区<br>¥5-15/次</div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🚌</div>
+        <div class="local-name">大巴</div>
+        <div class="local-desc">曼谷→芭提雅<br>¥30-50/人</div>
+      </div>
+      <div class="local-item">
+        <div class="local-icon">🏍️</div>
+        <div class="local-name">摩托出租</div>
+        <div class="local-desc">老人不建议<br>年轻人可用</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-body">
+        <div class="card-title">🛣️ 曼谷 → 芭提雅（约150km）</div>
+        <div class="weather-row">
+          <span>包车直达</span><span style="font-size:13px;font-weight:700;color:var(--teal)">约1.5-2小时，¥400-600/辆</span>
+        </div>
+        <div class="weather-row">
+          <span>大巴（Eastern Bus）</span><span style="font-size:13px;color:var(--mid)">2-3小时，¥35/人</span>
+        </div>
+        <div class="weather-row">
+          <span>出租车</span><span style="font-size:13px;color:var(--mid)">1.5-2小时，¥500-700</span>
+        </div>
+        <div class="alert-box" style="margin-top:10px;">
+          👴 <strong>老人建议：</strong>直接包两辆车从曼谷接送至芭提雅，无需换乘，省时省力，8人分摊费用实惠。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: DESTINATIONS ===== -->
+<div id="page-destinations" class="page">
+  <div class="hero" style="height:200px;">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=800&q=80" alt="曼谷">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">目的地介绍</div>
+      <h1 style="font-size:22px;">曼谷 · 芭提雅</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <button class="wtab active" style="flex:1" onclick="switchCity('bkk')">🏙️ 曼谷</button>
+      <button class="wtab" style="flex:1" onclick="switchCity('pat')">🌊 芭提雅</button>
+      <button class="wtab" style="flex:1" onclick="switchCity('food')">🍜 美食</button>
+    </div>
+
+    <!-- Bangkok -->
+    <div id="city-bkk" class="city-panel">
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=800&q=80" alt="大皇宫">
+          <span class="place-badge">必去 TOP1</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">大皇宫 & 玉佛寺</div>
+          <div class="place-meta">
+            <span class="meta-tag">文化必访</span>
+            <span class="meta-tag">老人友好</span>
+            <span class="meta-tag">½天</span>
+          </div>
+          <div class="stars">★★★★★</div>
+          <div class="card-text" style="margin-top:6px;">泰国最壮观的皇家建筑群，金碧辉煌。注意着装要求（需遮肩盖膝），可在门口租借布料。老人建议早上8-9点入园，避开正午酷热。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">门票</span><span class="info-val">约¥120/人</span></div>
+          <div class="info-row"><span class="info-key">开放时间</span><span class="info-val">08:30-15:30</span></div>
+          <div class="info-row"><span class="info-key">建议时长</span><span class="info-val">3-4小时</span></div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="卧佛寺">
+          <span class="place-badge">文化探索</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">卧佛寺（Wat Pho）</div>
+          <div class="place-meta">
+            <span class="meta-tag">世界最大卧佛</span>
+            <span class="meta-tag">泰式按摩发源地</span>
+          </div>
+          <div class="stars">★★★★★</div>
+          <div class="card-text" style="margin-top:6px;">距大皇宫步行5分钟，有长46米镀金卧佛。寺内提供正宗泰式按摩（约¥60/30分钟），老人可在此放松一下。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">门票</span><span class="info-val">约¥60/人</span></div>
+          <div class="info-row"><span class="info-key">建议时长</span><span class="info-val">1-2小时</span></div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80" alt="ASIATIQUE夜市">
+          <span class="place-badge">购物必去</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">ASIATIQUE 河畔夜市</div>
+          <div class="place-meta">
+            <span class="meta-tag">夜市</span>
+            <span class="meta-tag">购物</span>
+            <span class="meta-tag">美食</span>
+            <span class="meta-tag">老人友好</span>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <div class="card-text" style="margin-top:6px;">昭披耶河边的大型露天夜市，有1500多家商铺。可乘免费码头渡轮前往，环境舒适宽敞，老人逛起来不累。摩天轮可自选。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">开放时间</span><span class="info-val">17:00-24:00</span></div>
+          <div class="info-row"><span class="info-key">人均消费</span><span class="info-val">¥100-300</span></div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80" alt="水上市场">
+          <span class="place-badge">体验推荐</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">丹嫩沙多水上市场</div>
+          <div class="place-meta">
+            <span class="meta-tag">传统市集</span>
+            <span class="meta-tag">摄影打卡</span>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <div class="card-text" style="margin-top:6px;">泰国最著名的水上市场之一，小船穿梭其中贩卖新鲜食材和手工艺品。建议早上7-9点前往，老人坐船游览即可，无需大量步行。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">距曼谷</span><span class="info-val">约1.5小时车程</span></div>
+          <div class="info-row"><span class="info-key">游船费</span><span class="info-val">约¥80-120/人</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pattaya -->
+    <div id="city-pat" class="city-panel" style="display:none;">
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574236170878-e607ec6e5be4?w=800&q=80" alt="芭提雅海滩">
+          <span class="place-badge">海边度假</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">芭提雅海滩 & 珊瑚岛</div>
+          <div class="place-meta">
+            <span class="meta-tag">海岛</span>
+            <span class="meta-tag">浮潜</span>
+            <span class="meta-tag">沙滩</span>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <div class="card-text" style="margin-top:6px;">珊瑚岛（Koh Larn）是芭提雅最受欢迎的小岛，从芭提雅码头坐船30分钟可达。海水清澈（尤其2月），可浮潜、香蕉船、水上摩托艇。老人可在沙滩享受阳光即可。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">船票</span><span class="info-val">¥25-30/人（来回）</span></div>
+          <div class="info-row"><span class="info-key">最佳季节</span><span class="info-val">11月-5月（2月最佳）</span></div>
+          <div class="info-row"><span class="info-key">建议时长</span><span class="info-val">全天</span></div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540202404-1b927e27fa8b?w=800&q=80" alt="海边villa">
+          <span class="place-badge">住宿亮点</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">🌅 海边Villa（1晚）</div>
+          <div class="place-meta">
+            <span class="meta-tag">行程亮点</span>
+            <span class="meta-tag">适合8人</span>
+            <span class="meta-tag">私人泳池</span>
+          </div>
+          <div class="stars">★★★★★</div>
+          <div class="card-text" style="margin-top:6px;">推荐在芭提雅入住1晚海景Villa，私人泳池+海景，8人同住更热闹。日出时分在泳池边喝咖啡，是全程最难忘的体验之一。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">推荐区域</span><span class="info-val">Na Jomtien海滩区</span></div>
+          <div class="info-row"><span class="info-key">参考价格</span><span class="info-val">¥1500-3000/晚（整栋）</span></div>
+          <div class="info-row"><span class="info-key">人均分摊</span><span class="info-val">¥200-375</span></div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-img-wrap">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80" alt="芭提雅夜景">
+          <span class="place-badge">夜晚体验</span>
+        </div>
+        <div class="place-body">
+          <div class="place-name">芭提雅步行街 & 夜市</div>
+          <div class="place-meta">
+            <span class="meta-tag">夜生活</span>
+            <span class="meta-tag">美食</span>
+            <span class="meta-tag">购物</span>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <div class="card-text" style="margin-top:6px;">芭提雅的夜晚热闹非凡。Terminal 21芭提雅购物中心是最好的空调避暑场所，各国美食齐全。老人建议早餐后游览，避开深夜。</div>
+          <div class="info-row" style="margin-top:8px;"><span class="info-key">Terminal 21</span><span class="info-val">10:00-23:00</span></div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        👴 <strong>老人友好提示：</strong>芭提雅部分景点地形崎岖（如佛山），建议老人选择平坦的海滩区域活动，青年可分组探索。
+      </div>
+    </div>
+
+    <!-- Food -->
+    <div id="city-food" class="city-panel" style="display:none;">
+      <div class="section-title">🍜 泰式美食地图</div>
+
+      <div class="food-grid">
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80" alt="冬阴功">
+          <div class="food-body">
+            <div class="food-name">冬阴功汤</div>
+            <div class="food-desc">酸辣虾汤，灵魂之选</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=400&q=80" alt="芒果糯米饭">
+          <div class="food-body">
+            <div class="food-name">芒果糯米饭</div>
+            <div class="food-desc">甜品首选，老人必尝</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=400&q=80" alt="泰式炒河粉">
+          <div class="food-body">
+            <div class="food-name">泰式炒河粉</div>
+            <div class="food-desc">Pad Thai，街头必吃</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="泰式奶茶">
+          <div class="food-body">
+            <div class="food-name">泰式奶茶</div>
+            <div class="food-desc">橙色网红饮品</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&q=80" alt="烤海鲜">
+          <div class="food-body">
+            <div class="food-name">芭提雅烤海鲜</div>
+            <div class="food-desc">新鲜大虾，超值</div>
+          </div>
+        </div>
+        <div class="food-card">
+          <img class="food-img" src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80" alt="绿咖喱">
+          <div class="food-body">
+            <div class="food-name">绿咖喱鸡</div>
+            <div class="food-desc">香浓不辣版老人友好</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-body">
+          <div class="card-title">💡 美食实用贴士</div>
+          <ul class="tip-list">
+            <li class="tip-item"><span class="tip-icon">🌶️</span><div>点菜时说 <strong>"Mai Phet"（不辣）</strong> 或 <strong>"Phet Nit Noi"（少辣）</strong>，老人肠胃更好适应</div></li>
+            <li class="tip-item"><span class="tip-icon">💧</span><div>只喝瓶装水，不吃路边未经处理的冰块</div></li>
+            <li class="tip-item"><span class="tip-icon">🦐</span><div>海鲜在芭提雅最便宜，建议到当地市场或海边餐厅</div></li>
+            <li class="tip-item"><span class="tip-icon">🏪</span><div>7-Eleven全天24小时，便利方便，泰式饭团、果汁均可信赖</div></li>
+            <li class="tip-item"><span class="tip-icon">💰</span><div>人均餐费：街边小食¥20-40，正餐餐厅¥60-120，海鲜大餐¥150-250</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ITINERARY ===== -->
+<div id="page-itinerary" class="page">
+  <div class="hero" style="height:200px;">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?w=800&q=80" alt="行程">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">5条完整6天方案</div>
+      <h1 style="font-size:22px;">每天含备选景点</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="background:#FFF8E8;border-radius:10px;padding:11px 13px;margin-bottom:14px;font-size:12px;color:#7A5800;line-height:1.6;">
+      📌 <strong>使用说明：</strong>每天行程含主线景点 + <span style="background:#E8F4F4;color:var(--teal);border-radius:4px;padding:1px 5px;font-weight:700;">备选</span> 景点，可根据当天状态灵活替换。老人疲惫时直接跳过备选，年轻人精力旺可全部打卡。
+    </div>
+    <div class="itinerary-selector">
+      <div class="itin-btn active" onclick="switchItinerary('A')"><span class="itin-icon">👴</span>老人舒适型</div>
+      <div class="itin-btn" onclick="switchItinerary('B')"><span class="itin-icon">🏯</span>文化深度型</div>
+      <div class="itin-btn" onclick="switchItinerary('C')"><span class="itin-icon">🌊</span>海滩度假型</div>
+      <div class="itin-btn" onclick="switchItinerary('D')"><span class="itin-icon">🛍️</span>美食购物型</div>
+      <div class="itin-btn" style="grid-column:span 2;" onclick="switchItinerary('E')"><span class="itin-icon">⭐</span>全家均衡型（推荐）</div>
+    </div>
+
+    <!-- ============ PLAN A: 老人舒适型 ============ -->
+    <div id="itin-A" class="itinerary-content active">
+      <div style="background:var(--teal-pale);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--teal);">
+        <strong>👴 老人舒适型</strong> — 节奏轻松，午休充足，景点以车代步，老人全程无压力。景点都在平坦区域，无长距离步行。
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D1</span><span class="day-title">抵达曼谷 · 轻松安顿</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">全天</span><span class="tl-content">湖北组、上海组在<span class="tl-highlight">素万那普机场</span>汇合，互报平安</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content">两辆包车接机，直接前往<span class="tl-highlight">酒店</span>（推荐河岸/素坤逸区）</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">酒店附近散步，感受曼谷气息；老人先休息</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">步行范围内晚餐，点清淡泰式粥或炒饭，早归</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选活动</div>
+            <div class="alt-item">酒店泳池傍晚游泳（如有）</div>
+            <div class="alt-item">机场免税店购物（等人时）</div>
+          </div>
+          <div class="cost-bar"><span>🏨 推荐区域：素坤逸/河岸区</span><span>¥200-350/间</span></div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D2</span><span class="day-title">皇宫文化 · 按摩放松</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content">早餐后出发，<span class="tl-highlight">大皇宫 + 玉佛寺</span>（早凉快人少，老人穿轻便鞋）</span></li>
+            <li class="tl-item"><span class="tl-time">10:30</span><span class="tl-content"><span class="tl-highlight">卧佛寺</span>参观，长46米镀金卧佛，震撼</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content">卧佛寺内<span class="tl-highlight">泰式传统按摩</span>30分钟（约¥60），老人必选</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">河边餐厅午餐（清淡菜肴）</span></li>
+            <li class="tl-item"><span class="tl-time">14:30</span><span class="tl-content">返回酒店<span class="tl-highlight">午休2小时</span>（老人必须安排）</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">乘免费渡轮游览<span class="tl-highlight">昭披耶河</span>，夕阳晚风，极为惬意</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content"><span class="tl-highlight">ASIATIQUE河畔夜市</span>，散步购物，21:00前返回</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🛕 郑王庙（黎明寺）——河对岸，渡船5分钟，外观即壮观</div>
+            <div class="alt-item">🏛️ 国立博物馆——室内空调，适合老人，泰国历史文物</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥280-420</span></div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D3</span><span class="day-title">水上市场 · 下午自由</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:00</span><span class="tl-content">早出发，前往<span class="tl-highlight">丹嫩沙多水上市场</span>（车程约1.5小时）</span></li>
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">坐小船游市场，品尝水上现做美食（炒粉、椰子、水果）</span></li>
+            <li class="tl-item"><span class="tl-time">10:30</span><span class="tl-content">返回途中，顺道参观<span class="tl-highlight">美功铁道市场</span>（集市在铁轨上，火车来临时摊位收起，奇观）</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">附近泰餐午饭</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content">老人在酒店午休；年轻人自由逛<span class="tl-highlight">暹罗广场/MBK</span></span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content">全家聚餐，推荐<span class="tl-highlight">Or Tor Kor市场</span>附近餐厅</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🌿 Bang Krachao绿肺——曼谷"绿肺"骑行，清凉，老人坐车游即可</div>
+            <div class="alt-item">🎨 Jim Thompson故居——蚕丝博物馆，室内空调，老人友好</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥180-300</span></div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D4</span><span class="day-title">曼谷→芭提雅 · 海边Villa</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">退房，两辆包车出发前往芭提雅（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content">入住<span class="tl-highlight">海边私人Villa</span>，泳池+海景，先游泳放松</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">真理圣殿</span>参观——纯木雕佛教建筑，宏伟绝伦；老人坐高尔夫车游览即可</span></li>
+            <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-content">返回Villa，泳池时光，日落拍照</span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content"><span class="tl-highlight">海边海鲜大餐</span>，芭提雅烤虾/螃蟹</span></li>
+            <li class="tl-item"><span class="tl-time">21:00</span><span class="tl-content">Villa庭院聊天，老人早睡</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🐘 农诺奇热带植物园——园景优美，老人乘电瓶车游览无压力</div>
+            <div class="alt-item">🎡 芭提雅中天海滩——比芭提雅主海滩安静，老人散步佳</div>
+          </div>
+          <div class="cost-bar"><span>🏖️ Villa整栋（8人）</span><span>¥1500-3000/晚</span></div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D5</span><span class="day-title">珊瑚岛 · 购物休闲</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:30</span><span class="tl-content">Villa日出早餐（人生中难忘时刻）</span></li>
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content">芭提雅码头乘船前往<span class="tl-highlight">珊瑚岛（Koh Larn）</span>（30分钟）</span></li>
+            <li class="tl-item"><span class="tl-time">10:00-13:00</span><span class="tl-content">老人<span class="tl-highlight">沙滩遮阳休息</span>+海水泡脚；年轻人浮潜、香蕉船、摩托艇</span></li>
+            <li class="tl-item"><span class="tl-time">13:30</span><span class="tl-content">岛上海鲜午饭（新鲜龙虾、贝类，性价比高）</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content">返回芭提雅，入住普通酒店（退Villa）</span></li>
+            <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-content"><span class="tl-highlight">Terminal 21芭提雅</span>——空调购物中心，各层以城市为主题，老人逛起来不累</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">步行街附近晚餐</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🐬 海豚湾（Dolphin Bay）——近芭提雅，更安静的沙滩</div>
+            <div class="alt-item">🌺 农诺奇园圃——热带植物+文化秀，老人乘车游</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥220-380</span></div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D6</span><span class="day-title">伴手礼 · 返程</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:00</span><span class="tl-content">早餐，整理行李</span></li>
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content">附近购买<span class="tl-highlight">伴手礼</span>：Tiger Balm虎标、泰式奶茶粉、腰果、芒果干、乳胶枕</span></li>
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content">两辆包车出发前往<span class="tl-highlight">曼谷素万那普机场</span>（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">12:00+</span><span class="tl-content">机场办理登机，各组分别返回湖北/上海</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">⏰ 如航班较晚可加</div>
+            <div class="alt-item">🛍️ 回曼谷后逛MBK最后扫货</div>
+            <div class="alt-item">☕ 曼谷机场候机厅有很多餐厅和免税店，留足2小时</div>
+          </div>
+          <div class="cost-bar"><span>✅ 6天完美收官！</span><span>祝平安归来</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PLAN B: 文化深度型 ============ -->
+    <div id="itin-B" class="itinerary-content">
+      <div style="background:#F0EBF8;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:#5B3A8A;">
+        <strong>🏯 文化深度型</strong> — 深入探索泰国历史、宗教与艺术，含世界遗产大城府，景点密度高，适合对人文感兴趣的家庭。
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D1</span><span class="day-title">抵达 · 中国城夜游</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">下午</span><span class="tl-content">机场汇合，包车入住曼谷中国城附近酒店</span></li>
+            <li class="tl-item"><span class="tl-time">18:00</span><span class="tl-content"><span class="tl-highlight">耀华力路中国城</span>夜游：烤鸭、燕窝、金丝燕窝冰淇淋，感受泰华文化</span></li>
+            <li class="tl-item"><span class="tl-time">20:00</span><span class="tl-content">Wat Traimit金佛寺——3吨纯金佛像，世界最大，夜间亦可外观</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🌃 Talad Neon霓虹夜市——当代曼谷夜市文化体验</div>
+          </div>
+          <div class="cost-bar"><span>🏨 推荐区域：中国城/河岸区</span><span>¥180-300/间</span></div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D2</span><span class="day-title">皇家建筑群全日</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content"><span class="tl-highlight">大皇宫 + 玉佛寺</span>——重点了解各殿堂历史，建议请中文讲解员（约¥150）</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content"><span class="tl-highlight">卧佛寺</span>——泰式按摩发源地，参观传统医学展厅</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">渡轮至对岸，参观<span class="tl-highlight">郑王庙（黎明寺）</span>——夕阳最美，但午后也值得登顶俯瞰</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content">午休（酒店或附近咖啡厅）</span></li>
+            <li class="tl-item"><span class="tl-time">16:00</span><span class="tl-content"><span class="tl-highlight">Wat Suthat苏塔寺</span>——精美壁画，红色巨型秋千，曼谷最重要寺庙之一</span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content">昭披耶河游船晚餐（选有餐厅的游船，边吃边欣赏夜景）</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🏛️ 曼谷国家博物馆——东南亚最大，泰国文物总览</div>
+            <div class="alt-item">🎭 国家剧院传统舞蹈表演——正宗孔剧，晚间场次</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥300-500</span></div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D3</span><span class="day-title">北碧府一日游 · 历史+自然+奇景</span></div>
+        <div class="day-body">
+          <div style="background:#FEF3C7;border-radius:8px;padding:8px 11px;margin-bottom:10px;font-size:12px;color:#78350F;">
+            📍 北碧府距曼谷约2.5-3小时，全程包车，8人分两辆车出发，老人全程坐车不累。
+          </div>
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">06:30</span><span class="tl-content">早出发（需早走，否则回程太晚）</span></li>
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content"><span class="tl-highlight">巨型雨树</span>（Giant Rain Tree）——百年老树，树冠直径50米+，遮天蔽日。地面平坦，老人拍照完全无压力。约45分钟</span></li>
+            <li class="tl-item"><span class="tl-time">10:00</span><span class="tl-content"><span class="tl-highlight">虎窟寺（Wat Tham Sua）</span>——山脚寺庙金碧辉煌，老人在山脚参观；年轻人挑战500+级台阶登顶，俯瞰北碧府平原，壮观</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content"><span class="tl-highlight">桂河大桥</span>——二战死亡铁路原址，《桂河大桥》电影取景地，沿桥步行，历史震撼感强</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">桂河边当地餐厅午饭——水上餐厅，脚踩木板，河风习习，北碧特色烤鱼</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">JEATH战争博物馆</span>——记录二战战俘苦难，历史文物与照片，约1小时（老人可在外稍候）</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content"><span class="tl-highlight">盟军战争公墓</span>——葬有6982名盟军战俘，绿草如茵，庄严肃穆，10分钟默哀参观</span></li>
+            <li class="tl-item"><span class="tl-time">15:30</span><span class="tl-content">启程返回曼谷（约2.5-3小时）</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">抵达曼谷，就近晚餐，早归休息</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选（时间充裕时加入）</div>
+            <div class="alt-item">💧 爱侣湾瀑布（Erawan Falls）——七层翡翠绿色瀑布，绝美。但需额外45分钟车程，老人只看前两层即可。若加此项，全天需7:00前出发</div>
+            <div class="alt-item">🚂 死亡铁路列车体验——从北碧府站乘火车行驶在悬崖铁桥上，约30分钟，极具历史感</div>
+            <div class="alt-item">🛶 桂河竹筏漂流——节奏悠缓，老人也可参与，约1小时</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均（含包车）</span><span>约¥350-550</span></div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D4</span><span class="day-title">曼谷精华 · 出发芭提雅</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content"><span class="tl-highlight">Jim Thompson蚕丝故居</span>——美国商人将泰国丝绸推向世界，室内展览精美</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content"><span class="tl-highlight">MBK/Siam购物中心</span>购买泰丝制品、手工艺品</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">午餐，退房</span></li>
+            <li class="tl-item"><span class="tl-time">14:30</span><span class="tl-content">包车前往芭提雅，入住<span class="tl-highlight">海边Villa</span></span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content"><span class="tl-highlight">真理圣殿</span>参观——纯木雕建筑，雕刻融合多教义，艺术价值极高</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">Villa海边晚餐</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🖼️ MOCA曼谷当代艺术博物馆——现代泰国艺术，近机场方向</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥300-450</span></div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D5</span><span class="day-title">芭提雅文化 + 珊瑚岛</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content">Villa早餐，泳池时光</span></li>
+            <li class="tl-item"><span class="tl-time">10:00</span><span class="tl-content"><span class="tl-highlight">农诺奇热带花园</span>——500多种热带植物，含文化秀（人妖秀、象舞），电瓶车游览老人友好</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">午餐</span></li>
+            <li class="tl-item"><span class="tl-time">14:30</span><span class="tl-content">码头乘船<span class="tl-highlight">珊瑚岛</span>下午场，海水清澈，浮潜+沙滩</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">返回，Terminal 21购物</span></li>
+            <li class="tl-item"><span class="tl-time">19:30</span><span class="tl-content">芭提雅步行街晚餐</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🎪 芭提雅大象村——正规保护区，近距离了解泰象文化</div>
+            <div class="alt-item">🌊 Jomtien海滩——比主海滩安静，老人散步佳</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥250-400</span></div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D6</span><span class="day-title">返程日</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:30</span><span class="tl-content">早餐，购买伴手礼（泰丝、佛像装饰、手工皂）</span></li>
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">包车前往曼谷机场（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">12:00+</span><span class="tl-content">各组登机返程，满载文化收获</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">⏰ 航班较晚可加</div>
+            <div class="alt-item">📖 机场书店购买泰国文化相关书籍纪念品</div>
+          </div>
+          <div class="cost-bar"><span>✅ 文化之旅圆满结束！</span><span>满满收获</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PLAN C: 海滩度假型 ============ -->
+    <div id="itin-C" class="itinerary-content">
+      <div style="background:#E8F6FF;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:#1A5276;">
+        <strong>🌊 海滩度假型</strong> — 以芭提雅为重心，海岛+水上运动+日落为主线，曼谷仅作精华过站，适合爱海爱阳光的家庭。
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D1</span><span class="day-title">抵达 · 直奔芭提雅</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">下午</span><span class="tl-content">机场汇合，<span class="tl-highlight">直接包车前往芭提雅</span>（省去曼谷市区堵车，约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">入住<span class="tl-highlight">海边酒店/Villa</span>，换泳装直奔泳池</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">芭提雅海边海鲜餐厅，一边看海一边吃烤虾</span></li>
+            <li class="tl-item"><span class="tl-time">20:30</span><span class="tl-content">步行街夜逛，感受芭提雅夜晚</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🌅 Jomtien中天海滩日落——比主海滩安静，老人傍晚散步</div>
+          </div>
+          <div class="cost-bar"><span>🏨 推荐住Na Jomtien或Wong Amat区</span><span>¥200-400/间</span></div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D2</span><span class="day-title">珊瑚岛全日</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:30</span><span class="tl-content">早餐，防晒准备，前往芭提雅码头</span></li>
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content">快船出发<span class="tl-highlight">珊瑚岛（Koh Larn）</span>，约30分钟</span></li>
+            <li class="tl-item"><span class="tl-time">10:00-12:00</span><span class="tl-content">年轻人：<span class="tl-highlight">浮潜、香蕉船、摩托艇、拖伞</span>；老人：沙滩遮阳椅+椰子水+海水泡脚</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">岛上餐厅海鲜午饭（超新鲜，性价比极高）</span></li>
+            <li class="tl-item"><span class="tl-time">14:00-16:00</span><span class="tl-content">换个沙滩继续：<span class="tl-highlight">Ta Waen沙滩</span>（最热闹）或<span class="tl-highlight">Sang Wan沙滩</span>（安静清幽）</span></li>
+            <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-content">返回芭提雅，冲凉休息</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">Terminal 21芭提雅晚餐+逛街</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🏊 Ramayana水上乐园——亚洲最大，老人可在旁观看年轻人玩</div>
+            <div class="alt-item">🤿 Koh Sak小岛——珊瑚岛附近更小的岛，浮潜条件更佳</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥250-400</span></div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D3</span><span class="day-title">海边Villa · 休闲放空日</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">全天</span><span class="tl-content">入住<span class="tl-highlight">私人海边Villa</span>（今日主题：什么都不用做）</span></li>
+            <li class="tl-item"><span class="tl-time">07:00</span><span class="tl-content">Villa日出，泳池晨泳</span></li>
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">私人泳池+晒太阳+看书+聊天</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content"><span class="tl-highlight">真理圣殿</span>参观（步行或短车程）</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">返回Villa，午休</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content">泰式SPA下午茶（许多Villa周边有按摩店，约¥80-120/小时）</span></li>
+            <li class="tl-item"><span class="tl-time">18:00</span><span class="tl-content"><span class="tl-highlight">Villa私人BBQ</span>或叫外卖海鲜到Villa</span></li>
+            <li class="tl-item"><span class="tl-time">20:00</span><span class="tl-content">星空之夜，泳池旁乘凉</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 下午备选活动</div>
+            <div class="alt-item">🚤 包船出海钓鱼——芭提雅有专业钓鱼船，约¥300-400/船半天</div>
+            <div class="alt-item">🎭 农诺奇文化秀——傍晚场次，泰国文化表演，老人喜欢</div>
+          </div>
+          <div class="cost-bar"><span>🏖️ Villa整栋</span><span>¥1500-3000/晚</span></div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D4</span><span class="day-title">芭提雅探索 · 购物</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content"><span class="tl-highlight">农诺奇热带花园</span>——电瓶车游览，500种植物，老人友好</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content">园内午餐，看泰象表演</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">Terminal 21</span>购物（内部各层以全球城市为主题，很有趣）</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">Jomtien中天海滩——看日落，芭提雅最美日落点</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">芭提雅<span class="tl-highlight">夜市购物</span>（Thepprasit夜市，本地人去的，更真实）</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🎡 Pattaya Park高塔——瞭望台，俯瞰整个芭提雅湾</div>
+            <div class="alt-item">🐠 Underwater World水族馆——室内，老人小孩都爱</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥200-350</span></div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D5</span><span class="day-title">返回曼谷 · 精华游</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">包车返回曼谷（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content"><span class="tl-highlight">大皇宫 + 玉佛寺</span>快速参观（半天精华）</span></li>
+            <li class="tl-item"><span class="tl-time">13:30</span><span class="tl-content">午餐，老人午休</span></li>
+            <li class="tl-item"><span class="tl-time">15:30</span><span class="tl-content"><span class="tl-highlight">卧佛寺</span>按摩（老人心心念念）</span></li>
+            <li class="tl-item"><span class="tl-time">17:30</span><span class="tl-content">渡轮游<span class="tl-highlight">昭披耶河</span>夕阳</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content"><span class="tl-highlight">ASIATIQUE夜市</span>晚餐购物</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🌃 Lebua Sky Bar高空酒吧——《宿醉2》取景地，曼谷最高酒吧，老人可在楼下观景台</div>
+            <div class="alt-item">🛶 郑王庙夜景——夜间灯光尤为壮观</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥280-420</span></div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D6</span><span class="day-title">曼谷购物 · 返程</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content"><span class="tl-highlight">MBK中心</span>最后扫货：泰国零食、仿品、手工艺品</span></li>
+            <li class="tl-item"><span class="tl-time">11:00</span><span class="tl-content"><span class="tl-highlight">Or Tor Kor有机市场</span>——购买真空包装芒果干、腰果、椰子糖</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">午餐后包车前往机场</span></li>
+            <li class="tl-item"><span class="tl-time">16:00+</span><span class="tl-content">登机返程</span></li>
+          </ul>
+          <div class="cost-bar"><span>✅ 海岛度假完美收官！</span><span>带着海风回家</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PLAN D: 美食购物型 ============ -->
+    <div id="itin-D" class="itinerary-content">
+      <div style="background:#FFF8E8;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:#7A5800;">
+        <strong>🛍️ 美食购物型</strong> — 曼谷为核心，集中打卡市场、夜市、商场与街头美食，购物狂欢，老人不累，人人满意。
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D1</span><span class="day-title">抵达 · 中国城美食夜</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">下午</span><span class="tl-content">机场汇合，入住酒店（推荐素坤逸区，购物方便）</span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content"><span class="tl-highlight">耀华力路中国城</span>——烤鸭、燕窝、潮州粥、街头小吃，人声鼎沸</span></li>
+            <li class="tl-item"><span class="tl-time">20:30</span><span class="tl-content">Talad Rot Fai复古火车夜市（如有精力），淘古董小物</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🌆 Iconsiam河边商场——高端室内，无需步行，老人友好</div>
+          </div>
+          <div class="cost-bar"><span>🏨 推荐素坤逸/Asok区</span><span>¥200-380/间</span></div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D2</span><span class="day-title">大皇宫打卡 · 市场探索</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content"><span class="tl-highlight">大皇宫 + 卧佛寺</span>文化打卡（上午凉快，半天搞定）</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content">附近老街区泰餐午饭，老人休息片刻</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">Or Tor Kor有机市场</span>——泰国品质最高市场，热带水果任吃：山竹、榴莲、红毛丹、龙眼</span></li>
+            <li class="tl-item"><span class="tl-time">16:00</span><span class="tl-content"><span class="tl-highlight">Chatuchak周末市场</span>（若周六/日）——全球最大露天市场，8000+摊位，老人坐下休息等年轻人买</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content"><span class="tl-highlight">ASIATIQUE河畔夜市</span>，晚餐+购物+河景</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选（非周末）</div>
+            <div class="alt-item">🏬 Platinum Fashion Mall——服装批发市场，衣服超便宜</div>
+            <div class="alt-item">💎 Siam Paragon——高端品牌，免税购物</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均（含购物）</span><span>约¥300-600</span></div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D3</span><span class="day-title">水上市场 · 暹罗购物区</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:00</span><span class="tl-content">早出发<span class="tl-highlight">丹嫩沙多水上市场</span>，边游船边买椰子、现炒面、各色小吃</span></li>
+            <li class="tl-item"><span class="tl-time">10:00</span><span class="tl-content">顺路美功铁道市场（火车驶来时摊位紧急收起，奇景）</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">返回曼谷，老人午休</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content"><span class="tl-highlight">CentralWorld / Siam Paragon</span>大型商场联逛（空调天堂）</span></li>
+            <li class="tl-item"><span class="tl-time">18:00</span><span class="tl-content">Siam区美食广场晚餐（Food court性价比超高）</span></li>
+            <li class="tl-item"><span class="tl-time">20:00</span><span class="tl-content">可选：<span class="tl-highlight">Lebua Sky Bar</span>夜景一杯（¥150+/杯，但景色无价）</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🧴 Villa Market超市——进口食品、泰式零食最全，适合扫货带回国</div>
+            <div class="alt-item">🎭 泰式烹饪课——参加半日泰菜课，学做3道菜带回家，约¥200/人</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥250-500</span></div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D4</span><span class="day-title">曼谷→芭提雅 · 海边Villa</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">退房，包车前往芭提雅</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content">入住<span class="tl-highlight">海边Villa</span>，泳池放松</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">Terminal 21芭提雅</span>——主题商场，每层一个国家，美食广场便宜</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">Thepprasit夜市（本地人购物，更便宜真实）</span></li>
+            <li class="tl-item"><span class="tl-time">19:30</span><span class="tl-content"><span class="tl-highlight">海鲜大排档晚餐</span>，芭提雅海鲜性价比远超曼谷</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🎪 Pattaya Floating Market芭提雅水上市场——比曼谷水上市场更商业化，购物更方便</div>
+          </div>
+          <div class="cost-bar"><span>🏖️ Villa整栋</span><span>¥1500-3000/晚</span></div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D5</span><span class="day-title">珊瑚岛 + 最后购物</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content"><span class="tl-highlight">珊瑚岛</span>半日游——沙滩享受，年轻人水上项目</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content">返回芭提雅，入住普通酒店（退Villa）</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content"><span class="tl-highlight">芭提雅海滩路按摩街</span>——按摩+SPA，全家都来一次，超放松</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">专门购买泰国特产：腰果、乳胶制品、泰象木雕、香皂</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content">步行街附近海鲜自助晚餐</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🍳 海鲜烹饪课——芭提雅有专门面向游客的半日课程</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥200-350</span></div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D6</span><span class="day-title">曼谷扫货 · 返程</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content">包车前往曼谷（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">10:30</span><span class="tl-content"><span class="tl-highlight">MBK中心</span>最终扫货——手机壳、泰式服装、纪念品、零食</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">午饭后直奔机场</span></li>
+            <li class="tl-item"><span class="tl-time">15:00+</span><span class="tl-content">机场免税店（泰国免税：香水、化妆品性价比高）</span></li>
+          </ul>
+          <div class="cost-bar"><span>✅ 购物之旅大丰收！</span><span>行李超重也值了</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PLAN E: 全家均衡型（推荐） ============ -->
+    <div id="itin-E" class="itinerary-content">
+      <div style="background:linear-gradient(135deg,#E8F4F4,#FFF8E8);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--teal);">
+        <strong>⭐ 全家均衡型【推荐】</strong> — 文化+海滩+美食+购物全覆盖，老人舒适，年轻人精彩，节奏张弛有度，8人皆大欢喜。
+      </div>
+
+      <!-- D1 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D1</span><span class="day-title">抵达曼谷 · 中国城夜味</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">下午</span><span class="tl-content">素万那普机场汇合，两辆包车接机，入住曼谷酒店</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">酒店泳池或房间休息，调整状态</span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content"><span class="tl-highlight">耀华力路中国城</span>晚餐——烤鸭、燕窝糖水、泰式街头小吃，感受热闹</span></li>
+            <li class="tl-item"><span class="tl-time">20:30</span><span class="tl-content">步行消食，感受曼谷夜晚气息，早归休息</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选（体力好时）</div>
+            <div class="alt-item">🌆 Iconsiam商场——世界级购物中心，内有"室内水上市场"，当晚可探访</div>
+          </div>
+          <div class="cost-bar"><span>🏨 推荐素坤逸/Silom区</span><span>¥220-400/间</span></div>
+        </div>
+      </div>
+
+      <!-- D2 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D2</span><span class="day-title">皇宫寺庙 · 河畔夜市</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content"><span class="tl-highlight">大皇宫 + 玉佛寺</span>，早上最凉快，老人最舒适（请配中文导览）</span></li>
+            <li class="tl-item"><span class="tl-time">10:30</span><span class="tl-content"><span class="tl-highlight">卧佛寺</span>，老人按摩30分钟，年轻人逛殿堂</span></li>
+            <li class="tl-item"><span class="tl-time">12:00</span><span class="tl-content">渡轮至对岸<span class="tl-highlight">郑王庙</span>，外观壮观，老人不必登顶</span></li>
+            <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-content">河边餐厅午餐，清淡泰菜</span></li>
+            <li class="tl-item"><span class="tl-time">14:30</span><span class="tl-content">返回酒店<span class="tl-highlight">午休2小时</span>（全家都需要）</span></li>
+            <li class="tl-item"><span class="tl-time">17:00</span><span class="tl-content">昭披耶河免费渡轮，夕阳下看曼谷天际线</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content"><span class="tl-highlight">ASIATIQUE河畔夜市</span>，晚餐+购物，21:00返回</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选景点</div>
+            <div class="alt-item">🛕 Wat Suthat苏塔寺+巨型红秋千——距大皇宫不远，壁画精美</div>
+            <div class="alt-item">🌃 Lebua高空酒吧——结束行程后，年轻人可自行前往，老人先回酒店</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥300-450</span></div>
+        </div>
+      </div>
+
+      <!-- D3 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D3</span><span class="day-title">北碧府一日游 · 雨树+虎窟寺+桂河大桥</span></div>
+        <div class="day-body">
+          <div style="background:#FEF3C7;border-radius:8px;padding:8px 11px;margin-bottom:10px;font-size:12px;color:#78350F;">
+            📍 北碧府距曼谷约2.5-3小时，全程包车，老人坐车游览无负担。水上市场改为D2备选或D5顺路。
+          </div>
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">06:30</span><span class="tl-content">早出发，两辆车直奔北碧府</span></li>
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content"><span class="tl-highlight">巨型雨树</span>（Giant Rain Tree）——百年雨树，树冠直径50米+，枝叶铺天盖地，极为震撼。老人拍照绝佳，地面完全平坦，约45分钟</span></li>
+            <li class="tl-item"><span class="tl-time">10:00</span><span class="tl-content"><span class="tl-highlight">虎窟寺（Wat Tham Sua）</span>——老人游览山脚精美寺庙建筑；年轻人挑战500+级陡峭台阶登顶，俯瞰北碧府全景，值得</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content"><span class="tl-highlight">桂河大桥</span>——二战死亡铁路，《桂河大桥》电影原型，历史震撼。可步行走上大桥，感受历史重量</span></li>
+            <li class="tl-item"><span class="tl-time">12:30</span><span class="tl-content">桂河边水上餐厅午饭，凉风习习，北碧特色烤鱼+冬阴功</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">盟军战争公墓</span>——6982名战俘长眠于此，绿草茵茵，庄严肃穆，15分钟</span></li>
+            <li class="tl-item"><span class="tl-time">14:30</span><span class="tl-content">启程返回曼谷</span></li>
+            <li class="tl-item"><span class="tl-time">17:30</span><span class="tl-content">抵达曼谷，老人休息；年轻人可逛<span class="tl-highlight">Siam Paragon / MBK</span></span></li>
+            <li class="tl-item"><span class="tl-time">19:30</span><span class="tl-content">全家聚餐，曼谷特色餐厅</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选（体力好、出发早时加入）</div>
+            <div class="alt-item">💧 爱侣湾瀑布（Erawan Falls）——七层翡翠绿瀑布，泳池级清澈，极美。需6:00前出发，老人看前两层即可</div>
+            <div class="alt-item">🚂 死亡铁路小火车——悬崖铁路上行驶，历史感强，约30分钟体验</div>
+            <div class="alt-item">🛶 桂河竹筏——节奏悠缓，老人友好，约1小时</div>
+            <div class="alt-item">🌊 丹嫩沙多水上市场——若放弃北碧府，此日可改游水上市场+美功铁道市场</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均（含包车）</span><span>约¥350-550</span></div>
+        </div>
+      </div>
+
+      <!-- D4 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D4</span><span class="day-title">曼谷→芭提雅 · 海边Villa入住</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">09:00</span><span class="tl-content">退房，两辆包车出发芭提雅（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">11:30</span><span class="tl-content">入住<span class="tl-highlight">海边私人Villa</span>，第一时间跳进泳池</span></li>
+            <li class="tl-item"><span class="tl-time">14:00</span><span class="tl-content"><span class="tl-highlight">真理圣殿</span>——全木雕建筑，雕刻讲述人类与宇宙哲学，老人乘高尔夫车游览</span></li>
+            <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-content">返回Villa，日落时分在泳池里拍照</span></li>
+            <li class="tl-item"><span class="tl-time">18:30</span><span class="tl-content"><span class="tl-highlight">海边海鲜大餐</span>——螃蟹、龙虾、各式烤贝，配冷椰子</span></li>
+            <li class="tl-item"><span class="tl-time">21:00</span><span class="tl-content">Villa夜谈，全家最难忘的夜晚</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🐘 正规大象保护营（午后版）——近芭提雅，了解象文化而非骑乘，老少皆宜</div>
+            <div class="alt-item">🎡 Pattaya Park高塔——俯瞰芭提雅湾全景</div>
+          </div>
+          <div class="cost-bar"><span>🏖️ Villa整栋（8人）</span><span>¥1500-3000/晚</span></div>
+        </div>
+      </div>
+
+      <!-- D5 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D5</span><span class="day-title">珊瑚岛 · 购物 · 按摩</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:30</span><span class="tl-content">Villa日出早餐（全行程最美晨光）</span></li>
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content">码头出发<span class="tl-highlight">珊瑚岛</span>（30分钟）</span></li>
+            <li class="tl-item"><span class="tl-time">10:00-13:00</span><span class="tl-content">老人<span class="tl-highlight">沙滩遮阳休闲</span>+海水泡脚+椰子；年轻人<span class="tl-highlight">浮潜+拖伞+香蕉船</span></span></li>
+            <li class="tl-item"><span class="tl-time">13:30</span><span class="tl-content">岛上新鲜海鲜午饭</span></li>
+            <li class="tl-item"><span class="tl-time">15:00</span><span class="tl-content">返回，入住普通酒店（退Villa），整理行李</span></li>
+            <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-content"><span class="tl-highlight">全家泰式SPA</span>——按摩1小时，浑身放松（约¥80-120/人）</span></li>
+            <li class="tl-item"><span class="tl-time">19:00</span><span class="tl-content"><span class="tl-highlight">Terminal 21</span>晚餐+最后购物，买足伴手礼</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">🔄 备选</div>
+            <div class="alt-item">🌺 Jomtien中天海滩傍晚散步——看日落，沿海步道老人友好</div>
+            <div class="alt-item">🐠 水下世界水族馆——下雨备用，室内，孩子和老人都喜欢</div>
+          </div>
+          <div class="cost-bar"><span>💰 全天人均</span><span>约¥230-380</span></div>
+        </div>
+      </div>
+
+      <!-- D6 -->
+      <div class="day-block">
+        <div class="day-header"><span class="day-num">D6</span><span class="day-title">伴手礼 · 温情返程</span></div>
+        <div class="day-body">
+          <ul class="timeline">
+            <li class="tl-item"><span class="tl-time">07:00</span><span class="tl-content">早餐，整理行李，最后合影留念</span></li>
+            <li class="tl-item"><span class="tl-time">08:00</span><span class="tl-content">附近小店购买<span class="tl-highlight">伴手礼</span>：虎标万金油、泰式奶茶粉、腰果礼盒、乳胶枕、手工皂</span></li>
+            <li class="tl-item"><span class="tl-time">09:30</span><span class="tl-content">两辆包车出发，前往曼谷素万那普机场（约2小时）</span></li>
+            <li class="tl-item"><span class="tl-time">12:00</span><span class="tl-content">机场免税店最后血拼（香水/化妆品/泰国特产）</span></li>
+            <li class="tl-item"><span class="tl-time">14:00+</span><span class="tl-content">湖北组、上海组分别登机，圆满返程</span></li>
+          </ul>
+          <div class="alt-spots">
+            <div class="alt-label">⏰ 如航班较晚</div>
+            <div class="alt-item">🛍️ 机场附近MBK再扫一轮，3小时内可来回</div>
+            <div class="alt-item">☕ 曼谷机场Miracle Lounge——付费休息室，老人候机更舒适</div>
+          </div>
+          <div class="cost-bar"><span>✅ 完美6天！满载而归！</span><span>下次再来🌴</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="page-practical" class="page">
+  <div class="hero" style="height:180px;">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1518181835702-6eef8b4b2113?w=800&q=80" alt="实用信息">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">出行必备</div>
+      <h1 style="font-size:22px;">实用信息手册</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📋 签证 & 入境</div>
+    <div class="info-block">
+      <h3>🛂 中国公民入境泰国</h3>
+      <div class="info-row"><span class="info-key">当前政策</span><span class="info-val">中泰免签（互免），无需办证</span></div>
+      <div class="info-row"><span class="info-key">停留时长</span><span class="info-val">每次最多30天</span></div>
+      <div class="info-row"><span class="info-key">护照要求</span><span class="info-val">有效期≥6个月</span></div>
+      <div class="info-row"><span class="info-key">回程机票</span><span class="info-val">建议打印，偶尔查验</span></div>
+      <div class="alert-box" style="margin-top:10px;">
+        ⚠️ 出发前确认所有8人护照有效期！老人护照尤其要提前更新。
+      </div>
+    </div>
+
+    <div class="section-title">💰 货币 & 支付</div>
+    <div class="info-block">
+      <h3>💱 泰铢（THB）换算参考</h3>
+      <div class="info-row"><span class="info-key">汇率参考</span><span class="info-val">1元≈约5泰铢</span></div>
+      <div class="info-row"><span class="info-key">换汇建议</span><span class="info-val">SuperRich（绿色）汇率最优</span></div>
+      <div class="info-row"><span class="info-key">建议携带</span><span class="info-val">每人约¥2000-3000现金</span></div>
+      <div class="info-row"><span class="info-key">支付宝/微信</span><span class="info-val">部分商场可用，夜市建议现金</span></div>
+      <div class="info-row"><span class="info-key">ATM取款</span><span class="info-val">手续费约¥25/次，不建议频繁用</span></div>
+    </div>
+
+    <div class="section-title">👴 老人出行专项</div>
+    <div class="info-block">
+      <h3>❤️ 老人健康与安全</h3>
+      <ul class="tip-list">
+        <li class="tip-item"><span class="tip-icon">💊</span><div><strong>必备药品：</strong>藿香正气水（防中暑）、黄连素（肠胃）、创可贴、降压药（老人必备）、退烧药</div></li>
+        <li class="tip-item"><span class="tip-icon">🌡️</span><div><strong>防暑措施：</strong>帽子+遮阳伞+防晒衣，每30分钟补充水分，下午2-4点避免户外</div></li>
+        <li class="tip-item"><span class="tip-icon">🏥</span><div><strong>医疗保险：</strong>强烈建议购买含老人的旅游险，泰国就医费用较贵</div></li>
+        <li class="tip-item"><span class="tip-icon">📱</span><div><strong>联系方式：</strong>老人手机安装Grab App，全程保持联系，备好酒店地址中英文版</div></li>
+        <li class="tip-item"><span class="tip-icon">🦟</span><div><strong>防蚊虫：</strong>备好驱蚊液（花露水或泰国虎标），泰国蚊虫较多</div></li>
+        <li class="tip-item"><span class="tip-icon">🚶</span><div><strong>行程节奏：</strong>每天安排午休1.5-2小时，每天步行≤5000步，景点之间以车代步</div></li>
+      </ul>
+    </div>
+
+    <div class="section-title">📱 通讯 & 网络</div>
+    <div class="info-block">
+      <h3>📶 泰国上网方案</h3>
+      <div class="info-row"><span class="info-key">推荐方案</span><span class="info-val">泰国本地SIM卡</span></div>
+      <div class="info-row"><span class="info-key">AIS/DTAC/True</span><span class="info-val">7天无限流量约¥40-60</span></div>
+      <div class="info-row"><span class="info-key">购买地点</span><span class="info-val">机场抵达大厅即可购买</span></div>
+      <div class="info-row"><span class="info-key">热点共享</span><span class="info-val">买2-3张卡，其余人连热点</span></div>
+      <div class="alert-box">
+        💡 老人手机建议设置好热点连接，不需要单独购卡。重要联系人存至通讯录。
+      </div>
+    </div>
+
+    <div class="section-title">🚨 紧急联系</div>
+    <div class="info-block">
+      <h3>📞 重要电话</h3>
+      <div class="info-row"><span class="info-key">泰国警察</span><span class="info-val">📞 191</span></div>
+      <div class="info-row"><span class="info-key">急救电话</span><span class="info-val">📞 1669</span></div>
+      <div class="info-row"><span class="info-key">旅游警察</span><span class="info-val">📞 1155（中文可用）</span></div>
+      <div class="info-row"><span class="info-key">中国大使馆</span><span class="info-val">📞 +66-2-2450088</span></div>
+      <div class="info-row"><span class="info-key">曼谷国际医院</span><span class="info-val">📞 +66-2-2663000</span></div>
+    </div>
+
+    <div class="section-title">🙏 文化礼仪</div>
+    <div class="info-block">
+      <h3>✅ 注意事项</h3>
+      <ul class="tip-list">
+        <li class="tip-item"><span class="tip-icon">👑</span><div>泰国对王室极为尊重，切勿负面评论王室，否则可能面临法律风险</div></li>
+        <li class="tip-item"><span class="tip-icon">👣</span><div>进入寺庙需脱鞋，不可指脚对佛像，不可触摸僧侣（女性尤其注意）</div></li>
+        <li class="tip-item"><span class="tip-icon">👗</span><div>参观大皇宫/寺庙需遮肩盖膝，可在门口租借服装（约¥20）</div></li>
+        <li class="tip-item"><span class="tip-icon">🤝</span><div>泰国人问候方式为"合十礼"（双手合十），不是握手</div></li>
+        <li class="tip-item"><span class="tip-icon">🗑️</span><div>泰国禁止随地吐痰和乱扔垃圾，违者可罚款</div></li>
+      </ul>
+    </div>
+
+    <div class="section-title">💼 行李清单</div>
+    <div class="info-block">
+      <h3>🧳 必带物品</h3>
+      <div class="info-row"><span class="info-key">证件</span><span class="info-val">护照+复印件，机票打印件</span></div>
+      <div class="info-row"><span class="info-key">衣物</span><span class="info-val">轻薄透气为主，1件长袖（寺庙/空调用）</span></div>
+      <div class="info-row"><span class="info-key">防晒</span><span class="info-val">防晒霜SPF50+、帽子、太阳镜</span></div>
+      <div class="info-row"><span class="info-key">药品</span><span class="info-val">肠胃药、防暑药、老人常规药</span></div>
+      <div class="info-row"><span class="info-key">电子</span><span class="info-val">充电宝、万能插头（泰国两脚圆形）</span></div>
+      <div class="info-row"><span class="info-key">海滩装备</span><span class="info-val">泳衣、拖鞋、防水袋</span></div>
+    </div>
+
+    <div class="section-title">💡 常用泰语</div>
+    <div class="info-block">
+      <h3>🗣️ 旅行常用语</h3>
+      <div class="info-row"><span class="info-key">你好</span><span class="info-val">萨瓦迪卡（女）/ 萨瓦迪克拉（男）</span></div>
+      <div class="info-row"><span class="info-key">谢谢</span><span class="info-val">坤卡（女）/ 坤克拉（男）</span></div>
+      <div class="info-row"><span class="info-key">多少钱</span><span class="info-val">拉卡陶莱</span></div>
+      <div class="info-row"><span class="info-key">太贵了</span><span class="info-val">攀盖</span></div>
+      <div class="info-row"><span class="info-key">不辣</span><span class="info-val">迈配</span></div>
+      <div class="info-row"><span class="info-key">好吃</span><span class="info-val">阿罗伊</span></div>
+      <div class="info-row"><span class="info-key">厕所在哪</span><span class="info-val">洪南由提耐</span></div>
+    </div>
+
+    <div class="share-hint">
+      🌴 泰国家庭游 · 8人同行 · 美好时光<br>
+      祝全家旅途愉快，平安健康！
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bottom-tab active" onclick="showPage('home')">
+    <span class="b-icon">🏠</span>
+    <span class="b-label">首页</span>
+  </button>
+  <button class="bottom-tab" onclick="showPage('transport')">
+    <span class="b-icon">✈️</span>
+    <span class="b-label">交通</span>
+  </button>
+  <button class="bottom-tab" onclick="showPage('destinations')">
+    <span class="b-icon">🗺️</span>
+    <span class="b-label">目的地</span>
+  </button>
+  <button class="bottom-tab" onclick="showPage('itinerary')">
+    <span class="b-icon">📅</span>
+    <span class="b-label">行程</span>
+  </button>
+  <button class="bottom-tab" onclick="showPage('practical')">
+    <span class="b-icon">📋</span>
+    <span class="b-label">实用</span>
+  </button>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.bottom-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const pageOrder = ['home','transport','destinations','itinerary','practical'];
+    const idx = pageOrder.indexOf(name);
+    if (navTabs[idx]) navTabs[idx].classList.add('active');
+    const bottomTabs = document.querySelectorAll('.bottom-tab');
+    if (bottomTabs[idx]) bottomTabs[idx].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function switchWeather(season) {
+    document.querySelectorAll('.wtab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.weather-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('weather-' + season).classList.add('active');
+  }
+
+  function switchCity(city) {
+    document.querySelectorAll('#page-destinations .wtab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.city-panel').forEach(p => p.style.display = 'none');
+    event.target.classList.add('active');
+    document.getElementById('city-' + city).style.display = 'block';
+  }
+
+  function switchItinerary(plan) {
+    document.querySelectorAll('.itin-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.itinerary-content').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('itin-' + plan).classList.add('active');
+  }
+</script>
+</body>
+</html>
